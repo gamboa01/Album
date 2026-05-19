@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Colección Mundial 2026 - Gestor Completo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        .panel h2 {
+            color: #333;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .panel h3 {
+            color: #555;
+            margin: 15px 0 10px 0;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: monospace;
+        }
+
+        textarea {
+            resize: vertical;
+            font-family: monospace;
+        }
+
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        button.danger {
+            background: #ef4444;
+        }
+
+        button.danger:hover {
+            background: #dc2626;
+        }
+
+        button.success {
+            background: #10b981;
+        }
+
+        button.warning {
+            background: #f59e0b;
+        }
+
+        button.info {
+            background: #3b82f6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .stat-label {
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 30px;
+            border-radius: 10px;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .code-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        .code-badge {
+            background: #f3f4f6;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .code-badge:hover {
+            background: #667eea;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .code-badge.repetido {
+            background: #fee2e2;
+            border-left: 3px solid #ef4444;
+        }
+
+        .intercambio-item {
+            background: #f3f4f6;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .countries-mini-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .country-mini-card {
+            background: #f9fafb;
+            border-radius: 10px;
+            padding: 10px;
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .country-mini-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .country-mini-header {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .country-mini-stamps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .mini-stamp {
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .mini-stamp.have {
+            background: #10b981;
+            color: white;
+            border: 1px solid #059669;
+        }
+
+        .mini-stamp.missing {
+            background: #fee2e2;
+            color: #dc2626;
+            border: 1px solid #fecaca;
+        }
+
+        .mini-stamp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .copy-area {
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: monospace;
+            font-size: 12px;
+            word-break: break-all;
+        }
+
+        .flex-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .count-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ef4444;
+            color: white;
+            border-radius: 9px;
+            padding: 0 5px;
+            font-size: 10px;
+            font-weight: bold;
+            min-width: 18px;
+            height: 16px;
+            margin-left: 3px;
+            vertical-align: middle;
+            line-height: 1;
+        }
+
+        .code-badge {
+            position: relative;
+        }
+
+        /* ===== APARTADAS ===== */
+        .apartada-grupo {
+            background: #f9fafb;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 14px;
+            border-left: 4px solid #764ba2;
+        }
+
+        .apartada-grupo-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .apartada-nombre {
+            font-weight: bold;
+            color: #333;
+            font-size: 15px;
+        }
+
+        .apartada-nombre span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 20px;
+            padding: 2px 12px;
+            font-size: 13px;
+            margin-left: 6px;
+        }
+
+        .apartada-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .apartada-badge {
+            background: #ede9fe;
+            color: #5b21b6;
+            border: 1px solid #c4b5fd;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.18s;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        .apartada-badge:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+            transform: scale(1.08);
+        }
+
+        .apartada-grupo-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        /* Mini menú flotante de acción */
+        .accion-menu {
+            position: fixed;
+            z-index: 10000;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+            padding: 14px;
+            min-width: 220px;
+            display: none;
+        }
+
+        .accion-menu-titulo {
+            font-family: monospace;
+            font-weight: bold;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .accion-menu-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #333;
+            margin: 0;
+            transition: background 0.15s;
+        }
+
+        .accion-menu-btn:hover {
+            background: #f3f4f6;
+            transform: none;
+        }
+
+        .accion-menu-btn.intercambio { color: #2563eb; }
+        .accion-menu-btn.vendida     { color: #16a34a; }
+        .accion-menu-btn.cancelar    { color: #dc2626; }
+
+        /* ===== TABLA ESTADISTICAS POR PAIS ===== */
+        .stats-pais-tabla {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .stats-pais-tabla th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 12px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+        }
+
+        .stats-pais-tabla td {
+            padding: 7px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: middle;
+        }
+
+        .stats-pais-tabla tr:hover td {
+            background: #f5f3ff;
+        }
+
+        .stats-pais-tabla tr.completo td {
+            background: #f0fdf4;
+        }
+
+        .stats-mini-bar {
+            background: #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 10px;
+            min-width: 80px;
+        }
+
+        .stats-mini-fill {
+            height: 10px;
+            border-radius: 20px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s;
+        }
+
+        .stats-mini-fill.full {
+            background: linear-gradient(90deg, #10b981, #059669);
+        }
+
+        .active-sort {
+            background: #764ba2 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Mi Coleccion Mundial 2026</h1>
+            <p>Gestiona tu coleccion, repetidos e intercambios</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('coleccion')">Coleccion</button>
+            <button class="tab-btn" onclick="switchTab('repetidos')">Repetidos</button>
+            <button class="tab-btn" onclick="switchTab('intercambios')">Intercambios</button>
+            <button class="tab-btn" onclick="switchTab('apartadas')">Apartadas</button>
+            <button class="tab-btn" onclick="switchTab('estadisticas')">Estadisticas</button>
+            <button class="tab-btn" onclick="switchTab('busqueda')">Busqueda</button>
+        </div>
+
+        <!-- Panel Coleccion -->
+        <div id="coleccion" class="tab-content active">
+            <div class="panel">
+                <h2>Mi Coleccion - Click en cualquier estampa para marcarla como adquirida</h2>
+
+                <div class="input-group">
+                    <label>Agregar estampa individual o varios numeros de un pais (COD:NN o COD:01,02,03)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="newColeccion" placeholder="Ej: arg:05 o mex:01,02,03" style="flex: 1;" oninput="this.value = this.value.toUpperCase()" />
+                        <button onclick="addToColeccion()">Agregar</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Pegar lista de estampas (uno por linea o varios por linea)</label>
+                    <textarea id="bulkColeccion" rows="4" placeholder="ARG:05&#10;BRA:10,11,12&#10;MEX:15" oninput="this.value = this.value.toUpperCase()"></textarea>
+                    <button onclick="addBulkToColeccion()">Agregar lista</button>
+                </div>
+
+                <div class="input-group">
+                    <label>Buscar pais</label>
+                    <input type="text" id="searchPais" placeholder="Ej: MEX, ARG, BRA..." oninput="this.value = this.value.toUpperCase()" />
+                </div>
+                <div class="flex-buttons">
+                    <button onclick="copiarFaltantes()" class="info">Copiar faltantes</button>
+                    <button onclick="descargarFaltantes()" class="success">Descargar faltantes .txt</button>
+                    <button onclick="copiarTengo()" class="info">Copiar los que tengo</button>
+                </div>
+                <div id="coleccionVista" class="countries-mini-grid"></div>
+            </div>
+        </div>
+
+        <!-- Panel Repetidos -->
+        <div id="repetidos" class="tab-content">
+            <div class="panel">
+                <h2>Mis Repetidos (Para intercambiar)</h2>
+                
+                <div class="input-group">
+                    <label>Agregar repetido (formato: COD:NN o varios: COD:01,02,03)</label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="newRepetido" placeholder="Ej: ARG:05 o MEX:01,02,03" style="flex: 1;" oninput="this.value = this.value.toUpperCase()" />
+                        <button onclick="addToRepetidos()">Agregar</button>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Pegar lista de repetidos (uno por linea o separados por coma)</label>
+                    <textarea id="bulkRepetidos" rows="4" placeholder="ARG:05&#10;BRA:10,11,12&#10;MEX:15" oninput="this.value = this.value.toUpperCase()"></textarea>
+                    <button onclick="addBulkToRepetidos()">Agregar lista</button>
+                </div>
+
+                <h3>Mis repetidos (<span id="repetidosCount">0</span>)</h3>
+                <div id="repetidosList" class="code-list"></div>
+                
+                <div class="flex-buttons">
+                    <button onclick="copiarRepetidos()" class="info">Copiar repetidos</button>
+                    <button onclick="descargarRepetidos()" class="success">Descargar repetidos .txt</button>
+                    <button onclick="moverTodoAIntercambio()" class="success">Mover todos a "Ofrezco"</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Intercambios -->
+        <div id="intercambios" class="tab-content">
+            <div class="panel">
+                <h2>Gestion de Intercambios</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div>
+                        <h3>Yo ofrezco (doy)</h3>
+                        <div class="input-group">
+                            <input type="text" id="newOfrezco" placeholder="Ej: ARG:05 o MEX:01,02" oninput="this.value = this.value.toUpperCase()" />
+                            <button onclick="addToOfrezco()">Agregar</button>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="bulkOfrezco" rows="3" placeholder="ARG:05&#10;BRA:10,11,12&#10;MEX:15" oninput="this.value = this.value.toUpperCase()"></textarea>
+                            <button onclick="addBulkToOfrezco()">Agregar lista</button>
+                        </div>
+                        <div id="ofrezcoList" class="code-list" style="min-height: 150px;"></div>
+                        <button onclick="copiarOfrezco()" class="info">Copiar ofrezco</button>
+                    </div>
+
+                    <div>
+                        <h3>Yo recibo (necesito)</h3>
+                        <div class="input-group">
+                            <input type="text" id="newRecibo" placeholder="Ej: BRA:10 o FRA:05,06" oninput="this.value = this.value.toUpperCase()" />
+                            <button onclick="addToRecibo()">Agregar</button>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="bulkRecibo" rows="3" placeholder="ARG:05&#10;BRA:10,11,12&#10;MEX:15" oninput="this.value = this.value.toUpperCase()"></textarea>
+                            <button onclick="addBulkToRecibo()">Agregar lista</button>
+                        </div>
+                        <div id="reciboList" class="code-list" style="min-height: 150px;"></div>
+                        <button onclick="copiarRecibo()" class="info">Copiar recibo</button>
+                    </div>
+                </div>
+
+                <div class="flex-buttons">
+                    <button onclick="registrarIntercambio()" class="success">Registrar intercambio realizado</button>
+                    <button onclick="limpiarIntercambios()" class="danger">Limpiar listas</button>
+                    <button onclick="moverFaltantesARecibo()" class="warning">Mover mis faltantes a "Recibo"</button>
+                </div>
+
+                <h3>Historial de intercambios</h3>
+                <div id="historialIntercambios"></div>
+            </div>
+        </div>
+
+        <!-- Panel Busqueda -->
+        <div id="busqueda" class="tab-content">
+            <div class="panel">
+                <h2>Busqueda - Cuales me faltan de esta lista?</h2>
+                <p style="color:#666; margin-bottom:15px;">Pega una lista de estampas y te digo cuales no tenes. Acepta todos los formatos: <code>ARG:05</code>, <code>ARG 05</code>, <code>ARG05</code>, una por linea o varias por linea.</p>
+
+                <div class="input-group">
+                    <label>Lista de estampas a verificar</label>
+                    <textarea id="busquedaInput" rows="8" placeholder="ARG: 1, 3, 5&#10;BRA:10, 11, 12&#10;MEX 04&#10;FWC00" oninput="this.value = this.value.toUpperCase()"></textarea>
+                </div>
+                <div class="flex-buttons">
+                    <button onclick="buscarFaltantesEnLista()" class="success">Buscar</button>
+                    <button onclick="limpiarBusqueda()" class="danger">Limpiar</button>
+                </div>
+
+                <div id="busquedaResultado" style="margin-top:20px; display:none;">
+                    <h3 id="busquedaResumen" style="margin-bottom:10px;"></h3>
+                    <div id="busquedaFaltanList" class="code-list" style="max-height:400px;"></div>
+                    <div class="flex-buttons" id="busquedaCopyBtns" style="margin-top:10px; display:none;">
+                        <button onclick="copiarResultadoBusqueda()" class="info">Copiar faltantes de la lista</button>
+                        <button onclick="descargarResultadoBusqueda()" class="success">Descargar .txt</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Busqueda en Repetidos - Cuales puedo intercambiar?</h2>
+                <p style="color:#666; margin-bottom:15px;">Pega una lista de estampas que necesitas y te digo cuales tengo repetidas para intercambiar. Acepta los mismos formatos.</p>
+
+                <div class="input-group">
+                    <label>Lista de estampas a buscar en mis repetidos</label>
+                    <textarea id="busquedaRepetidosInput" rows="8" placeholder="ARG: 1, 3, 5&#10;BRA:10, 11, 12&#10;MEX 04&#10;FWC00" oninput="this.value = this.value.toUpperCase()"></textarea>
+                </div>
+                <div class="flex-buttons">
+                    <button onclick="buscarEnRepetidos()" class="success">Buscar en repetidos</button>
+                    <button onclick="limpiarBusquedaRepetidos()" class="danger">Limpiar</button>
+                </div>
+
+                <div id="busquedaRepetidosResultado" style="margin-top:20px; display:none;">
+                    <h3 id="busquedaRepetidosResumen" style="margin-bottom:10px;"></h3>
+                    <div id="busquedaRepetidosList" class="code-list" style="max-height:400px;"></div>
+                    <div class="flex-buttons" id="busquedaRepetidosCopyBtns" style="margin-top:10px; display:none;">
+                        <button onclick="copiarResultadoBusquedaRepetidos()" class="info">Copiar los que puedo dar</button>
+                        <button onclick="descargarResultadoBusquedaRepetidos()" class="success">Descargar .txt</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel Apartadas -->
+        <div id="apartadas" class="tab-content">
+            <div class="panel">
+                <h2>Apartadas por persona</h2>
+                <p style="color:#666; margin-bottom:16px; font-size:14px;">
+                    Reserva repetidos para alguien. Toca una estampa para elegir que hacer con ella.
+                </p>
+
+                <div class="input-group">
+                    <label>Nombre de la persona</label>
+                    <input type="text" id="apartadaNombre" placeholder="Ej: Juan" style="text-transform:capitalize;" />
+                </div>
+                <div class="input-group">
+                    <label>Estampas a apartar (cualquier formato)</label>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="apartadaCodigos" placeholder="Ej: ARG:05 o MEX 01,02" style="flex:1;" oninput="this.value = this.value.toUpperCase()" />
+                        <button onclick="addApartada()">Apartar</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <textarea id="apartadaBulk" rows="3" placeholder="ARG:05&#10;BRA 10,11&#10;MEX:15" oninput="this.value = this.value.toUpperCase()"></textarea>
+                    <button onclick="addBulkApartada()">Apartar lista</button>
+                </div>
+
+                <div id="apartadasLista" style="margin-top:8px;"></div>
+            </div>
+        </div>
+
+        <!-- Mini menu flotante -->
+        <div class="accion-menu" id="accionMenu">
+            <div class="accion-menu-titulo" id="accionMenuTitulo"></div>
+            <button class="accion-menu-btn intercambio" onclick="accionMoverIntercambio()">Mover a Intercambios (ofrezco)</button>
+            <button class="accion-menu-btn vendida"     onclick="accionMarcarVendida()">Marcar como vendida (quitar de repetidos)</button>
+            <button class="accion-menu-btn cancelar"    onclick="accionCancelar()">Cancelar</button>
+        </div>
+
+        <!-- Panel Estadisticas -->
+        <div id="estadisticas" class="tab-content">
+            <div class="panel">
+                <h2>Estadisticas Detalladas</h2>
+                
+                <div class="stats-grid" id="statsGrid"></div>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill">0%</div>
+                </div>
+
+                <div class="flex-buttons">
+                    <button onclick="exportarTodo()">Exportar datos</button>
+                    <button onclick="importarTodo()">Importar datos</button>
+                    <button onclick="resetearTodo()" class="danger">Resetear repetidos/intercambios</button>
+                    <input type="file" id="importFile" style="display: none;" accept=".json" onchange="handleImportTotal(event)" />
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Progreso por pais</h2>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px; align-items:center;">
+                    <input type="text" id="statsSearchPais" placeholder="Buscar pais..." style="flex:1; min-width:140px;" oninput="updateTablaEstadisticas()" />
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button id="sortAlfaBtn"     class="info active-sort" onclick="setSortStats('alfa')"    style="padding:6px 14px; font-size:13px;">A-Z</button>
+                        <button id="sortFaltanBtn"   class="info"             onclick="setSortStats('faltan')"  style="padding:6px 14px; font-size:13px;">Mas faltantes</button>
+                        <button id="sortCompletoBtn" class="info"             onclick="setSortStats('completo')" style="padding:6px 14px; font-size:13px;">Mas completo</button>
+                    </div>
+                </div>
+
+                <div id="tablaEstadisticas"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== ESTRUCTURA DE PAISES (sin datos iniciales) ====================
+        // La coleccion arranca vacia. Importa el archivo JSON para cargar tus datos.
+        const PAISES_KEYS = [
+            'ALG','ARG','AUS','AUT','BEL','BIH','BRA','CAN','CIV','COD',
+            'COL','CPV','CRO','CUW','CZE','ECU','EGY','ENG','ESP','FRA',
+            'FWC','GER','GHA','HAI','IRN','IRQ','JOR','JPN','KOR','KSA',
+            'MAR','MEX','NED','NOR','NZL','PAN','PAR','POR','QAT','RSA',
+            'SCO','SEN','SUI','SWE','TUN','TUR','URU','USA','UZB'
+        ];
+
+        let datosColeccion = {};
+        for (const p of PAISES_KEYS) {
+            datosColeccion[p] = new Set();
+        }
+
+        const nombresPaises = {
+            'ALG': 'Argelia', 'ARG': 'Argentina', 'AUS': 'Australia', 'AUT': 'Austria',
+            'BEL': 'Belgica', 'BIH': 'Bosnia', 'BRA': 'Brasil', 'CAN': 'Canada',
+            'CIV': 'Costa de Marfil', 'COD': 'Congo', 'COL': 'Colombia', 'CPV': 'Cabo Verde',
+            'CRO': 'Croacia', 'CUW': 'Curazao', 'CZE': 'Republica Checa', 'ECU': 'Ecuador',
+            'EGY': 'Egipto', 'ENG': 'Inglaterra', 'ESP': 'Espana', 'FRA': 'Francia',
+            'FWC': 'Especiales', 'GER': 'Alemania', 'GHA': 'Ghana', 'HAI': 'Haiti',
+            'IRN': 'Iran', 'IRQ': 'Irak', 'JOR': 'Jordania', 'JPN': 'Japon',
+            'KOR': 'Corea del Sur', 'KSA': 'Arabia Saudita', 'MAR': 'Marruecos', 'MEX': 'Mexico',
+            'NED': 'Paises Bajos', 'NOR': 'Noruega', 'NZL': 'Nueva Zelanda', 'PAN': 'Panama',
+            'PAR': 'Paraguay', 'POR': 'Portugal', 'QAT': 'Catar', 'RSA': 'Sudafrica',
+            'SCO': 'Escocia', 'SEN': 'Senegal', 'SUI': 'Suiza', 'SWE': 'Suecia',
+            'TUN': 'Tunez', 'TUR': 'Turquia', 'URU': 'Uruguay', 'USA': 'Estados Unidos',
+            'UZB': 'Uzbekistan'
+        };
+
+        // ==================== ESTRUCTURA DE DATOS ADICIONALES ====================
+        let repetidos = new Map(); // key: "ARG:05", value: cantidad
+        let ofrezco = new Set();
+        let recibo = new Set();
+        let historial = [];
+        // apartadas: Map<nombre, Set<code>>
+        let apartadas = new Map();
+        
+        const STORAGE_KEY = 'mundial2026_completo_v2';
+        
+        function guardarColeccion() {
+            const coleccionParaGuardar = {};
+            for (const [pais, numeros] of Object.entries(datosColeccion)) {
+                coleccionParaGuardar[pais] = Array.from(numeros);
+            }
+            localStorage.setItem('mundial2026_coleccion', JSON.stringify(coleccionParaGuardar));
+        }
+        
+        function cargarColeccion() {
+            const saved = localStorage.getItem('mundial2026_coleccion');
+            if (saved) {
+                const data = JSON.parse(saved);
+                for (const [pais, numeros] of Object.entries(data)) {
+                    if (datosColeccion[pais] !== undefined) {
+                        datosColeccion[pais] = new Set(numeros);
+                    }
+                }
+            }
+        }
+        
+        function getColeccionSet() {
+            const coleccion = new Set();
+            for (const [pais, numeros] of Object.entries(datosColeccion)) {
+                for (const num of numeros) {
+                    const numStr = num.toString().padStart(2, '0');
+                    coleccion.add(`${pais}:${numStr}`);
+                }
+            }
+            return coleccion;
+        }
+        
+        function getTotalEstampasPosibles() {
+            return Object.keys(datosColeccion).length * 20;
+        }
+        
+        function getFaltantesSet() {
+            const coleccion = getColeccionSet();
+            const faltantes = new Set();
+            for (const [pais] of Object.entries(datosColeccion)) {
+                const inicio = pais === 'FWC' ? 0 : 1;
+                const fin = pais === 'FWC' ? 19 : 20;
+                for (let i = inicio; i <= fin; i++) {
+                    const numStr = i.toString().padStart(2, '0');
+                    const codigo = `${pais}:${numStr}`;
+                    if (!coleccion.has(codigo)) {
+                        faltantes.add(codigo);
+                    }
+                }
+            }
+            return faltantes;
+        }
+        
+        function parsearMultiplesCodigos(input) {
+            const codigos = [];
+            const partes = input.split(/[ ,]+/);
+            for (const parte of partes) {
+                if (parte.includes(':')) {
+                    codigos.push(parte.trim().toUpperCase());
+                }
+            }
+            return codigos;
+        }
+        
+        function normalizarCodigo(input) {
+            let limpio = input.trim().toUpperCase();
+            const match = limpio.match(/([A-Z]{3})[:]?\s*(\d+)/);
+            if (match) {
+                const letras = match[1];
+                const numeros = match[2].padStart(2, '0');
+                return `${letras}:${numeros}`;
+            }
+            return limpio;
+        }
+        
+        // ==================== COLECCION: AGREGAR POR CODIGO ====================
+        function _procesarItemsColeccion(items) {
+            const nuevas = [];
+            const yaExisten = [];
+            for (const { pais, num } of items) {
+                if (!datosColeccion[pais]) continue;
+                if (datosColeccion[pais].has(num)) {
+                    yaExisten.push({ pais, num });
+                } else {
+                    nuevas.push({ pais, num });
+                }
+            }
+            return { nuevas, yaExisten };
+        }
+
+        function _confirmarYAgregarColeccion(nuevas, yaExisten, onConfirm) {
+            if (nuevas.length === 0 && yaExisten.length === 0) {
+                alert('No se reconocieron codigos validos.');
+                return;
+            }
+
+            let msg = '';
+            if (nuevas.length > 0) msg += `Añadire ${nuevas.length} a coleccion`;
+            if (yaExisten.length > 0) {
+                if (msg) msg += ' y ';
+                msg += `${yaExisten.length} a repetidos (ya las tenes)`;
+            }
+            msg += '.\n\nConfirmar?';
+
+            if (!confirm(msg)) return;
+
+            for (const { pais, num } of nuevas) {
+                datosColeccion[pais].add(num);
+            }
+            for (const { pais, num } of yaExisten) {
+                const code = `${pais}:${num.toString().padStart(2, '0')}`;
+                repetidos.set(code, (repetidos.get(code) || 0) + 1);
+            }
+
+            guardarColeccion();
+            saveData();
+            updateAllDisplays();
+            onConfirm();
+        }
+
+        function addToColeccion() {
+            const input = document.getElementById('newColeccion');
+            const rawText = input.value.trim().toUpperCase();
+            if (!rawText) return;
+
+            const items = parsearBulkTexto(rawText);
+            const { nuevas, yaExisten } = _procesarItemsColeccion(items);
+
+            _confirmarYAgregarColeccion(nuevas, yaExisten, () => {
+                input.value = '';
+            });
+        }
+
+        function addBulkToColeccion() {
+            const textarea = document.getElementById('bulkColeccion');
+            const text = textarea.value.toUpperCase();
+            if (!text.trim()) return;
+
+            const items = parsearBulkTexto(text);
+            const { nuevas, yaExisten } = _procesarItemsColeccion(items);
+
+            _confirmarYAgregarColeccion(nuevas, yaExisten, () => {
+                textarea.value = '';
+            });
+        }
+
+        function toggleStamp(pais, numero) {
+            if (datosColeccion[pais].has(numero)) {
+                datosColeccion[pais].delete(numero);
+            } else {
+                datosColeccion[pais].add(numero);
+            }
+            guardarColeccion();
+            updateAllDisplays();
+        }
+        
+        // ==================== HELPERS DE FORMATO ====================
+        function formatearNumero(pais, num) {
+            if (pais === 'FWC' && num === 0) return '00';
+            return num.toString().padStart(2, '0');
+        }
+
+        // Formato estilizado: encabezado + COD: NN,NN,NN por linea
+        function formatearEstilizado(codigosSet, titulo) {
+            const porPais = {};
+            for (const codigo of codigosSet) {
+                const match = codigo.match(/([A-Z]+):(\d+)/);
+                if (match) {
+                    const pais = match[1];
+                    const num = parseInt(match[2]);
+                    if (!porPais[pais]) porPais[pais] = [];
+                    porPais[pais].push(num);
+                }
+            }
+            const lineas = Object.keys(porPais).sort().map(pais => {
+                const nums = porPais[pais].sort((a, b) => a - b);
+                const numsStr = nums.map(n => formatearNumero(pais, n)).join(', ');
+                return `${pais}: ${numsStr}`;
+            });
+            return `${titulo}\n${'─'.repeat(30)}\n` + lineas.join('\n');
+        }
+
+        function formatearRepetidosEstilizado() {
+            const porPais = {};
+            repetidos.forEach((count, codigo) => {
+                const match = codigo.match(/([A-Z]+):(\d+)/);
+                if (!match) return;
+                const pais = match[1];
+                const num = parseInt(match[2]);
+                const aprtd = getUnidadesApartadas(codigo);
+                const disp = count - aprtd;
+                if (disp <= 0) return; // omitir los que estan todos apartados
+                if (!porPais[pais]) porPais[pais] = [];
+                porPais[pais].push({ num, disp });
+            });
+            const lineas = Object.keys(porPais).sort().map(pais => {
+                const items = porPais[pais].sort((a, b) => a.num - b.num);
+                const numsStr = items.map(({ num, disp }) => {
+                    const numStr = formatearNumero(pais, num);
+                    return disp > 1 ? `${numStr}(x${disp})` : numStr;
+                }).join(', ');
+                return `${pais}: ${numsStr}`;
+            });
+            const total = getTotalDisponibles();
+            return `REPETIDOS DISPONIBLES (${total})\n${'─'.repeat(30)}\n` + (lineas.length ? lineas.join('\n') : '(ninguno disponible)');
+        }
+
+        // Descarga como .txt
+        function descargarTxt(texto, nombreArchivo) {
+            const blob = new Blob([texto], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = nombreArchivo;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function copiarODescargar(texto, nombre, cantidad) {
+            navigator.clipboard.writeText(texto).then(() => {
+                alert(`Copiado (${cantidad} estampas)`);
+            }).catch(() => {
+                // En movil puede fallar el clipboard; mostrar modal con opcion de descarga
+                mostrarModalTexto(texto, nombre);
+            });
+        }
+
+        // Modal de texto para cuando el clipboard no esta disponible
+        function mostrarModalTexto(texto, nombre) {
+            let modal = document.getElementById('modalTexto');
+            if (!modal) {
+                modal = document.createElement('div');
+                modal.id = 'modalTexto';
+                modal.style.cssText = `
+                    position:fixed; inset:0; background:rgba(0,0,0,0.6);
+                    display:flex; align-items:center; justify-content:center;
+                    z-index:9999; padding:20px;
+                `;
+                modal.innerHTML = `
+                    <div style="background:white; border-radius:14px; padding:20px; max-width:500px; width:100%; max-height:80vh; display:flex; flex-direction:column; gap:12px;">
+                        <h3 id="modalTitulo" style="color:#333; font-size:16px;"></h3>
+                        <textarea id="modalContenido" readonly style="flex:1; min-height:220px; font-family:monospace; font-size:13px; border:1px solid #ddd; border-radius:8px; padding:10px; resize:none;"></textarea>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <button id="modalCopiarBtn" style="flex:1; background:#667eea; color:white; border:none; padding:10px; border-radius:8px; cursor:pointer; font-size:14px;">Copiar</button>
+                            <button id="modalDescargarBtn" style="flex:1; background:#10b981; color:white; border:none; padding:10px; border-radius:8px; cursor:pointer; font-size:14px;">Descargar .txt</button>
+                            <button onclick="document.getElementById('modalTexto').style.display='none'" style="flex:1; background:#ef4444; color:white; border:none; padding:10px; border-radius:8px; cursor:pointer; font-size:14px;">Cerrar</button>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(modal);
+            }
+            document.getElementById('modalTitulo').textContent = nombre;
+            const ta = document.getElementById('modalContenido');
+            ta.value = texto;
+            document.getElementById('modalCopiarBtn').onclick = () => {
+                ta.select();
+                try { document.execCommand('copy'); alert('Copiado'); } catch(e) { alert('Selecciona el texto manualmente'); }
+            };
+            document.getElementById('modalDescargarBtn').onclick = () => {
+                descargarTxt(texto, nombre.toLowerCase().replace(/\s+/g, '_') + '.txt');
+            };
+            modal.style.display = 'flex';
+            setTimeout(() => ta.select(), 100);
+        }
+
+        function copiarFaltantes() {
+            const faltantes = getFaltantesSet();
+            const texto = formatearEstilizado(faltantes, `FALTAN (${faltantes.size})`);
+            copiarODescargar(texto, 'Faltantes', faltantes.size);
+        }
+
+        function descargarFaltantes() {
+            const faltantes = getFaltantesSet();
+            const texto = formatearEstilizado(faltantes, `FALTAN (${faltantes.size})`);
+            descargarTxt(texto, 'faltantes.txt');
+        }
+
+        function copiarTengo() {
+            const tengo = getColeccionSet();
+            const texto = formatearEstilizado(tengo, `TENGO (${tengo.size})`);
+            copiarODescargar(texto, 'Coleccion', tengo.size);
+        }
+
+        function copiarRepetidos() {
+            const texto = formatearRepetidosEstilizado();
+            copiarODescargar(texto, 'Repetidos', getTotalRepetidos());
+        }
+
+        function descargarRepetidos() {
+            const texto = formatearRepetidosEstilizado();
+            descargarTxt(texto, 'repetidos.txt');
+        }
+
+        function copiarOfrezco() {
+            const texto = formatearEstilizado(ofrezco, `OFREZCO (${ofrezco.size})`);
+            copiarODescargar(texto, 'Ofrezco', ofrezco.size);
+        }
+
+        function copiarRecibo() {
+            const texto = formatearEstilizado(recibo, `RECIBO (${recibo.size})`);
+            copiarODescargar(texto, 'Recibo', recibo.size);
+        }
+        
+        function saveData() {
+            const apartadasObj = {};
+            apartadas.forEach((codes, nombre) => { apartadasObj[nombre] = Array.from(codes); });
+            const data = {
+                repetidos: Array.from(repetidos.entries()),
+                ofrezco: Array.from(ofrezco),
+                recibo: Array.from(recibo),
+                historial: historial,
+                apartadas: apartadasObj
+            };
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function loadData() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                const data = JSON.parse(saved);
+                const rawRep = data.repetidos || [];
+                if (rawRep.length > 0 && !Array.isArray(rawRep[0])) {
+                    repetidos = new Map(rawRep.map(code => [code, 1]));
+                } else {
+                    repetidos = new Map(rawRep);
+                }
+                ofrezco = new Set(data.ofrezco || []);
+                recibo = new Set(data.recibo || []);
+                historial = data.historial || [];
+                apartadas = new Map();
+                for (const [nombre, codes] of Object.entries(data.apartadas || {})) {
+                    apartadas.set(nombre, new Set(codes));
+                }
+            }
+            cargarColeccion();
+            updateAllDisplays();
+        }
+
+        function getTotalRepetidos() {
+            let total = 0;
+            repetidos.forEach(count => total += count);
+            return total;
+        }
+
+        // Unidades totales apartadas (todas las personas)
+        function getTotalUnidadesApartadas() {
+            let total = 0;
+            apartadas.forEach(codes => total += codes.size);
+            return total;
+        }
+
+        // Repetidos disponibles = total - apartados
+        function getTotalDisponibles() {
+            return Math.max(0, getTotalRepetidos() - getTotalUnidadesApartadas());
+        }
+        
+        // ==================== PARSER INTELIGENTE ====================
+        // Formatos soportados por linea (todos combinables):
+        //   COD:NN          ARG:05
+        //   COD: NN,NN      ARG: 5, 10
+        //   COD NN          ARG 5
+        //   COD NN,NN,NN    CUW 5,14,20   <-- sin dos puntos, multiples
+        //   CODNN           ARG05
+        //   COD:N1 COD:N2   multiples pares en una linea
+        function parsearBulkTexto(text) {
+            const resultado = [];
+            const lineas = text.split('\n');
+
+            for (const linea of lineas) {
+                const trimmed = linea.trim().toUpperCase();
+                if (!trimmed) continue;
+
+                // Caso 1: linea contiene al menos un COD: → extraer todos los pares COD:NN
+                if (/[A-Z]{3}:/.test(trimmed)) {
+                    const paisMatch = trimmed.match(/^([A-Z]{3}):/);
+                    if (paisMatch) {
+                        // COD: NN, NN, NN  (un pais, multiples numeros tras los dos puntos)
+                        const afterColon = trimmed.substring(trimmed.indexOf(':') + 1);
+                        // Si despues del colon hay otro COD: es multipar en misma linea
+                        if (/[A-Z]{3}:/.test(afterColon)) {
+                            for (const m of trimmed.matchAll(/([A-Z]{3}):(\d+)/g)) {
+                                resultado.push({ pais: m[1], num: parseInt(m[2]) });
+                            }
+                        } else {
+                            const pais = paisMatch[1];
+                            for (const n of (afterColon.match(/\d+/g) || [])) {
+                                resultado.push({ pais, num: parseInt(n) });
+                            }
+                        }
+                    } else {
+                        // Multipar sin COD al inicio: extraer todos COD:NN de la linea
+                        for (const m of trimmed.matchAll(/([A-Z]{3}):(\d+)/g)) {
+                            resultado.push({ pais: m[1], num: parseInt(m[2]) });
+                        }
+                    }
+                    continue;
+                }
+
+                // Caso 2: COD NN,NN,NN  (espacio como separador, numeros con coma)
+                const espacioMatch = trimmed.match(/^([A-Z]{3})\s+([\d,\s]+)$/);
+                if (espacioMatch) {
+                    const pais = espacioMatch[1];
+                    for (const n of (espacioMatch[2].match(/\d+/g) || [])) {
+                        resultado.push({ pais, num: parseInt(n) });
+                    }
+                    continue;
+                }
+
+                // Caso 3: CODNN concatenado (sin separador, 3 letras + 2 digitos)
+                for (const m of trimmed.matchAll(/([A-Z]{3})(\d{2})(?!\d)/g)) {
+                    resultado.push({ pais: m[1], num: parseInt(m[2]) });
+                }
+            }
+            return resultado;
+        }
+
+        function agregarItemsARepetidos(items) {
+            let agregados = 0;
+            for (const { pais, num } of items) {
+                if (!datosColeccion[pais]) continue;
+                const codeNorm = `${pais}:${num.toString().padStart(2, '0')}`;
+                repetidos.set(codeNorm, (repetidos.get(codeNorm) || 0) + 1);
+                agregados++;
+            }
+            return agregados;
+        }
+
+        // ==================== REPETIDOS ====================
+        function addToRepetidos() {
+            const input = document.getElementById('newRepetido');
+            const rawText = input.value.trim();
+            if (!rawText) return;
+
+            const items = parsearBulkTexto(rawText);
+            const agregados = agregarItemsARepetidos(items);
+
+            if (agregados > 0) {
+                saveData();
+                alert(`Agregados ${agregados} repetidos`);
+                input.value = '';
+            } else {
+                alert('No se reconocieron codigos validos');
+            }
+            updateAllDisplays();
+        }
+
+        function addBulkToRepetidos() {
+            const textarea = document.getElementById('bulkRepetidos');
+            const text = textarea.value;
+            if (!text.trim()) return;
+
+            const items = parsearBulkTexto(text);
+            const agregados = agregarItemsARepetidos(items);
+
+            if (agregados > 0) {
+                saveData();
+                alert(`Agregados ${agregados} repetidos de ${new Set(items.map(i => i.pais)).size} paises`);
+                textarea.value = '';
+            } else {
+                alert('No se reconocieron codigos validos. Revisa el formato.');
+            }
+            updateAllDisplays();
+        }
+
+        function eliminarDeRepetidos(code) {
+            const count = repetidos.get(code) || 0;
+            if (count > 1) {
+                repetidos.set(code, count - 1);
+            } else {
+                repetidos.delete(code);
+            }
+            saveData();
+            updateAllDisplays();
+        }
+        
+        // ==================== INTERCAMBIOS ====================
+        function _agregarItemsA(set, items) {
+            let nuevas = 0;
+            for (const { pais, num } of items) {
+                if (!datosColeccion[pais]) continue;
+                const codeNorm = `${pais}:${num.toString().padStart(2, '0')}`;
+                if (!set.has(codeNorm)) {
+                    set.add(codeNorm);
+                    nuevas++;
+                }
+            }
+            return nuevas;
+        }
+
+        function addToOfrezco() {
+            const input = document.getElementById('newOfrezco');
+            const rawText = input.value.trim().toUpperCase();
+            if (!rawText) return;
+            const items = parsearBulkTexto(rawText);
+            const nuevas = _agregarItemsA(ofrezco, items);
+            if (nuevas > 0) { saveData(); input.value = ''; }
+            updateAllDisplays();
+        }
+
+        function addBulkToOfrezco() {
+            const textarea = document.getElementById('bulkOfrezco');
+            const text = textarea.value.toUpperCase();
+            if (!text.trim()) return;
+            const items = parsearBulkTexto(text);
+            const nuevas = _agregarItemsA(ofrezco, items);
+            if (nuevas > 0) { saveData(); textarea.value = ''; alert(`Agregadas ${nuevas} a ofrezco`); }
+            else alert('No se reconocieron codigos validos.');
+            updateAllDisplays();
+        }
+
+        function addToRecibo() {
+            const input = document.getElementById('newRecibo');
+            const rawText = input.value.trim().toUpperCase();
+            if (!rawText) return;
+            const items = parsearBulkTexto(rawText);
+            const nuevas = _agregarItemsA(recibo, items);
+            if (nuevas > 0) { saveData(); input.value = ''; }
+            updateAllDisplays();
+        }
+
+        function addBulkToRecibo() {
+            const textarea = document.getElementById('bulkRecibo');
+            const text = textarea.value.toUpperCase();
+            if (!text.trim()) return;
+            const items = parsearBulkTexto(text);
+            const nuevas = _agregarItemsA(recibo, items);
+            if (nuevas > 0) { saveData(); textarea.value = ''; alert(`Agregadas ${nuevas} a recibo`); }
+            else alert('No se reconocieron codigos validos.');
+            updateAllDisplays();
+        }
+        
+        function eliminarDeOfrezco(code) {
+            ofrezco.delete(code);
+            saveData();
+            updateAllDisplays();
+        }
+        
+        function eliminarDeRecibo(code) {
+            recibo.delete(code);
+            saveData();
+            updateAllDisplays();
+        }
+        
+        // ==================== REGISTRAR INTERCAMBIO ====================
+        // Al confirmar un intercambio:
+        //   - Las estampas que OFREZCO se restan de mis repetidos (una unidad cada una)
+        //   - Las estampas que RECIBO se agregan a mi coleccion si aun no las tengo
+        function registrarIntercambio() {
+            if (ofrezco.size === 0 && recibo.size === 0) {
+                alert('No hay nada para intercambiar');
+                return;
+            }
+
+            // --- Restar de repetidos las que ofrezco ---
+            let restadas = 0;
+            for (const code of ofrezco) {
+                const count = repetidos.get(code) || 0;
+                if (count > 1) {
+                    repetidos.set(code, count - 1);
+                } else if (count === 1) {
+                    repetidos.delete(code);
+                }
+                // Si count === 0 la estampa no estaba en repetidos; igual se registra el intercambio
+                restadas++;
+            }
+
+            // --- Agregar a la coleccion las que recibo ---
+            let agregadasAColeccion = 0;
+            for (const code of recibo) {
+                const match = code.match(/([A-Z]{3}):(\d+)/);
+                if (!match) continue;
+                const pais = match[1];
+                const num = parseInt(match[2]);
+                if (datosColeccion[pais] && !datosColeccion[pais].has(num)) {
+                    datosColeccion[pais].add(num);
+                    agregadasAColeccion++;
+                }
+            }
+
+            // --- Guardar historial ---
+            const intercambio = {
+                fecha: new Date().toLocaleString(),
+                ofrezco: Array.from(ofrezco),
+                recibo: Array.from(recibo)
+            };
+            historial.unshift(intercambio);
+
+            ofrezco.clear();
+            recibo.clear();
+
+            guardarColeccion();
+            saveData();
+            updateAllDisplays();
+
+            alert(
+                `Intercambio registrado.\n` +
+                `- ${restadas} estampa(s) restadas de tus repetidos.\n` +
+                `- ${agregadasAColeccion} estampa(s) nuevas agregadas a tu coleccion.`
+            );
+        }
+        
+        function limpiarIntercambios() {
+            if (confirm('Limpiar listas de ofrezco y recibo?')) {
+                ofrezco.clear();
+                recibo.clear();
+                saveData();
+                updateAllDisplays();
+            }
+        }
+        
+        function moverTodoAIntercambio() {
+            repetidos.forEach((count, code) => {
+                ofrezco.add(code);
+            });
+            repetidos.clear();
+            saveData();
+            updateAllDisplays();
+            alert('Repetidos movidos a "Ofrezco"');
+        }
+        
+        function moverFaltantesARecibo() {
+            const faltantes = getFaltantesSet();
+            faltantes.forEach(code => {
+                recibo.add(code);
+            });
+            saveData();
+            updateAllDisplays();
+            alert(`Agregados ${faltantes.size} faltantes a "Recibo"`);
+        }
+        
+        // ==================== VISTAS ====================
+        function updateRepetidosDisplay() {
+            const container = document.getElementById('repetidosList');
+            const entries = Array.from(repetidos.entries()).sort((a, b) => a[0].localeCompare(b[0]));
+            if (entries.length === 0) {
+                container.innerHTML = '<div class="empty-message">No tienes repetidos</div>';
+                document.getElementById('repetidosCount').innerText = '0';
+                return;
+            }
+            container.innerHTML = entries.map(([code, count]) => {
+                const aprtd = getUnidadesApartadas(code);
+                const disp = count - aprtd;
+                let badge = '';
+                if (count > 1 || aprtd > 0) {
+                    badge = `<span class="count-badge" title="${count} total, ${aprtd} apartadas, ${disp} disponibles">`;
+                    badge += disp > 0 ? `${disp}` : `0`;
+                    badge += aprtd > 0 ? ` <span style="opacity:.75">(${aprtd}apt)</span>` : '';
+                    badge += `</span>`;
+                }
+                const style = disp <= 0 ? 'opacity:.5; text-decoration:line-through;' : '';
+                return `<span class="code-badge repetido" style="${style}" onclick="eliminarDeRepetidos('${code}')" title="Total: ${count} | Apartadas: ${aprtd} | Disponibles: ${disp}">${code}${badge}</span>`;
+            }).join('');
+            document.getElementById('repetidosCount').innerText = `${getTotalDisponibles()} disponibles / ${getTotalRepetidos()} total`;
+        }
+        
+        function updateIntercambiosDisplay() {
+            const ofrezcoContainer = document.getElementById('ofrezcoList');
+            const ofrezcoCodes = Array.from(ofrezco).sort();
+            ofrezcoContainer.innerHTML = ofrezcoCodes.map(code => 
+                `<span class="code-badge" onclick="eliminarDeOfrezco('${code}')" title="Click para eliminar">${code}</span>`
+            ).join('');
+            if (ofrezcoCodes.length === 0) ofrezcoContainer.innerHTML = '<div class="empty-message">No ofreces nada aun</div>';
+            
+            const reciboContainer = document.getElementById('reciboList');
+            const reciboCodes = Array.from(recibo).sort();
+            reciboContainer.innerHTML = reciboCodes.map(code => 
+                `<span class="code-badge" onclick="eliminarDeRecibo('${code}')" title="Click para eliminar">${code}</span>`
+            ).join('');
+            if (reciboCodes.length === 0) reciboContainer.innerHTML = '<div class="empty-message">No necesitas nada aun</div>';
+            
+            const historialContainer = document.getElementById('historialIntercambios');
+            if (historial.length === 0) {
+                historialContainer.innerHTML = '<div class="empty-message">No hay intercambios registrados aun</div>';
+            } else {
+                historialContainer.innerHTML = historial.map((h) => `
+                    <div class="intercambio-item">
+                        <div><strong>${h.fecha}</strong></div>
+                        <div>Ofreci: ${h.ofrezco.join(', ') || 'nada'}</div>
+                        <div>Recibi: ${h.recibo.join(', ') || 'nada'}</div>
+                    </div>
+                `).join('');
+            }
+        }
+        
+        function updateColeccionVista() {
+            const searchTerm = document.getElementById('searchPais').value.toUpperCase();
+            const container = document.getElementById('coleccionVista');
+            
+            let paises = Object.keys(datosColeccion).sort();
+            if (searchTerm) {
+                paises = paises.filter(p => p.includes(searchTerm) || nombresPaises[p]?.toUpperCase().includes(searchTerm));
+            }
+            
+            container.innerHTML = paises.map(pais => {
+                const numerosSet = datosColeccion[pais];
+                const inicio = pais === 'FWC' ? 0 : 1;
+                const fin = pais === 'FWC' ? 19 : 20;
+                const totalTengo = numerosSet.size;
+                let html = `<div class="country-mini-card">
+                    <div class="country-mini-header">${pais} - ${nombresPaises[pais] || ''} (${totalTengo}/20)</div>
+                    <div class="country-mini-stamps">`;
+                for (let i = inicio; i <= fin; i++) {
+                    const tiene = numerosSet.has(i);
+                    const numStr = i.toString().padStart(2, '0');
+                    html += `<div class="mini-stamp ${tiene ? 'have' : 'missing'}" onclick="toggleStamp('${pais}', ${i})" title="Click para marcar como ${tiene ? 'faltante' : 'adquirida'} - ${pais}:${numStr}">${numStr}</div>`;
+                }
+                html += `</div></div>`;
+                return html;
+            }).join('');
+        }
+        
+        function updateEstadisticas() {
+            const coleccion = getColeccionSet();
+            const totalTengo = coleccion.size;
+            const totalPosible = getTotalEstampasPosibles();
+            const porcentaje = totalPosible > 0 ? (totalTengo / totalPosible * 100).toFixed(1) : '0.0';
+            const totalApartadas = getTotalUnidadesApartadas();
+            const totalDisp = getTotalDisponibles();
+            
+            document.getElementById('statsGrid').innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${totalTengo}</div>
+                    <div class="stat-label">Estampas que tengo</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalPosible - totalTengo}</div>
+                    <div class="stat-label">Estampas que me faltan</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalDisp}</div>
+                    <div class="stat-label">Repetidos disponibles</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${totalApartadas}</div>
+                    <div class="stat-label">Repetidos apartados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${getTotalRepetidos()}</div>
+                    <div class="stat-label">Repetidos en total</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${ofrezco.size}</div>
+                    <div class="stat-label">Ofrezco activos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${recibo.size}</div>
+                    <div class="stat-label">Necesito activos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${historial.length}</div>
+                    <div class="stat-label">Intercambios realizados</div>
+                </div>
+            `;
+            
+            document.getElementById('progressFill').style.width = `${porcentaje}%`;
+            document.getElementById('progressFill').textContent = `${porcentaje}% completado (${totalTengo}/${totalPosible})`;
+        }
+        
+        // ==================== TABLA ESTADISTICAS POR PAIS ====================
+        let _sortStats = 'alfa';
+
+        function setSortStats(modo) {
+            _sortStats = modo;
+            document.querySelectorAll('#sortAlfaBtn, #sortFaltanBtn, #sortCompletoBtn')
+                .forEach(b => b.classList.remove('active-sort'));
+            document.getElementById(
+                modo === 'alfa' ? 'sortAlfaBtn' :
+                modo === 'faltan' ? 'sortFaltanBtn' : 'sortCompletoBtn'
+            ).classList.add('active-sort');
+            updateTablaEstadisticas();
+        }
+
+        function updateTablaEstadisticas() {
+            const container = document.getElementById('tablaEstadisticas');
+            if (!container) return;
+            const filtro = (document.getElementById('statsSearchPais')?.value || '').toUpperCase();
+
+            let paises = Object.keys(datosColeccion).map(pais => {
+                const tengo = datosColeccion[pais].size;
+                const total = 20;
+                const faltan = total - tengo;
+                const pct = Math.round((tengo / total) * 100);
+                return { pais, nombre: nombresPaises[pais] || pais, tengo, total, faltan, pct };
+            });
+
+            // Resumen global SIEMPRE sobre todos los paises (sin filtro)
+            const resumenBuckets = {};
+            paises.forEach(({ faltan }) => {
+                resumenBuckets[faltan] = (resumenBuckets[faltan] || 0) + 1;
+            });
+            const totalPaises = paises.length;
+            const completos = resumenBuckets[0] || 0;
+
+            // Construir chips del resumen: Completo, le falta 1, 2, 3 ... agrupando el resto
+            const chips = [];
+            chips.push({ label: 'Completos', count: completos, color: '#10b981' });
+            for (let i = 1; i <= 5; i++) {
+                if (resumenBuckets[i]) {
+                    chips.push({ label: `Faltan ${i}`, count: resumenBuckets[i], color: i <= 2 ? '#f59e0b' : '#ef4444' });
+                }
+            }
+            // Agrupar los que faltan 6 o mas
+            const masde5 = Object.entries(resumenBuckets)
+                .filter(([k]) => parseInt(k) >= 6)
+                .reduce((sum, [, v]) => sum + v, 0);
+            if (masde5 > 0) {
+                chips.push({ label: 'Faltan 6+', count: masde5, color: '#7c3aed' });
+            }
+
+            const resumenHTML = `
+                <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; padding:12px; background:#f9fafb; border-radius:10px; border:1px solid #eee;">
+                    ${chips.map(c => `
+                        <div style="display:flex; align-items:center; gap:6px; background:white; border:1px solid #e5e7eb; border-radius:20px; padding:5px 12px;">
+                            <span style="width:10px; height:10px; border-radius:50%; background:${c.color}; display:inline-block; flex-shrink:0;"></span>
+                            <span style="font-size:13px; color:#555;">${c.label}</span>
+                            <span style="font-weight:bold; font-size:14px; color:#333;">${c.count}</span>
+                            <span style="font-size:11px; color:#999;">/ ${totalPaises}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            if (filtro) {
+                paises = paises.filter(p =>
+                    p.pais.includes(filtro) || p.nombre.toUpperCase().includes(filtro)
+                );
+            }
+
+            if (_sortStats === 'alfa')     paises.sort((a, b) => a.pais.localeCompare(b.pais));
+            if (_sortStats === 'faltan')   paises.sort((a, b) => b.faltan - a.faltan || a.pais.localeCompare(b.pais));
+            if (_sortStats === 'completo') paises.sort((a, b) => b.tengo  - a.tengo  || a.pais.localeCompare(b.pais));
+
+            if (paises.length === 0) {
+                container.innerHTML = resumenHTML + '<div class="empty-message">No hay paises que coincidan</div>';
+                return;
+            }
+
+            const filas = paises.map(({ pais, nombre, tengo, total, faltan, pct }) => {
+                const esCompleto = faltan === 0;
+                return `
+                    <tr class="${esCompleto ? 'completo' : ''}">
+                        <td><strong>${pais}</strong></td>
+                        <td style="color:#555">${nombre}</td>
+                        <td style="text-align:center; font-weight:bold; color:#10b981">${tengo}</td>
+                        <td style="text-align:center; font-weight:bold; color:${faltan > 0 ? '#ef4444' : '#10b981'}">${faltan > 0 ? faltan : 'Completo'}</td>
+                        <td>
+                            <div class="stats-mini-bar">
+                                <div class="stats-mini-fill ${esCompleto ? 'full' : ''}" style="width:${pct}%"></div>
+                            </div>
+                        </td>
+                        <td style="text-align:right; color:#666; font-size:12px;">${pct}%</td>
+                    </tr>
+                `;
+            }).join('');
+
+            container.innerHTML = resumenHTML + `
+                <div style="max-height:480px; overflow-y:auto; border-radius:8px; border:1px solid #eee;">
+                    <table class="stats-pais-tabla">
+                        <thead>
+                            <tr>
+                                <th>COD</th>
+                                <th>Pais</th>
+                                <th style="text-align:center">Tengo</th>
+                                <th style="text-align:center">Faltan</th>
+                                <th>Progreso</th>
+                                <th style="text-align:right">%</th>
+                            </tr>
+                        </thead>
+                        <tbody>${filas}</tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function updateAllDisplays() {
+            updateRepetidosDisplay();
+            updateIntercambiosDisplay();
+            updateColeccionVista();
+            updateEstadisticas();
+            updateApartadasDisplay();
+            updateTablaEstadisticas();
+        }
+        
+        // ==================== EXPORTAR/IMPORTAR ====================
+        function exportarTodo() {
+            const apartadasObj = {};
+            apartadas.forEach((codes, nombre) => { apartadasObj[nombre] = Array.from(codes); });
+            const data = {
+                coleccion: Object.fromEntries(Object.entries(datosColeccion).map(([k,v]) => [k, Array.from(v)])),
+                repetidos: Array.from(repetidos),
+                ofrezco: Array.from(ofrezco),
+                recibo: Array.from(recibo),
+                historial: historial,
+                apartadas: apartadasObj
+            };
+            const dataStr = JSON.stringify(data, null, 2);
+            const blob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `mundial_completo_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+        
+        function importarTodo() {
+            document.getElementById('importFile').click();
+        }
+        
+        function handleImportTotal(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.coleccion) {
+                        for (const [pais, numeros] of Object.entries(data.coleccion)) {
+                            if (datosColeccion[pais] !== undefined) {
+                                datosColeccion[pais] = new Set(numeros);
+                            }
+                        }
+                        guardarColeccion();
+                    }
+                    const rawRep = data.repetidos || [];
+                    if (rawRep.length > 0 && !Array.isArray(rawRep[0])) {
+                        repetidos = new Map(rawRep.map(code => [code, 1]));
+                    } else {
+                        repetidos = new Map(rawRep);
+                    }
+                    ofrezco = new Set(data.ofrezco || []);
+                    recibo = new Set(data.recibo || []);
+                    historial = data.historial || [];
+                    apartadas = new Map();
+                    for (const [nombre, codes] of Object.entries(data.apartadas || {})) {
+                        apartadas.set(nombre, new Set(codes));
+                    }
+                    saveData();
+                    updateAllDisplays();
+                    alert('Importado correctamente');
+                } catch (error) {
+                    alert('Error al leer el archivo');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+        
+        function resetearTodo() {
+            if (confirm('RESETEAR los datos de repetidos e intercambios? (La coleccion NO se modifica)')) {
+                repetidos.clear();
+                ofrezco.clear();
+                recibo.clear();
+                apartadas.clear();
+                historial = [];
+                saveData();
+                updateAllDisplays();
+                alert('Datos de repetidos e intercambios reseteados');
+            }
+        }
+        
+        // ==================== BUSQUEDA ====================
+        let ultimaBusquedaFaltantes = null;
+
+        function buscarFaltantesEnLista() {
+            const text = document.getElementById('busquedaInput').value;
+            if (!text.trim()) return;
+
+            const items = parsearBulkTexto(text);
+            const faltanDeLista = [];
+
+            for (const { pais, num } of items) {
+                if (!datosColeccion[pais]) continue;
+                if (!datosColeccion[pais].has(num)) {
+                    const code = `${pais}:${num.toString().padStart(2, '0')}`;
+                    faltanDeLista.push({ pais, num, code });
+                }
+            }
+
+            ultimaBusquedaFaltantes = faltanDeLista;
+            const resultado = document.getElementById('busquedaResultado');
+            const resumen = document.getElementById('busquedaResumen');
+            const lista = document.getElementById('busquedaFaltanList');
+            const copyBtns = document.getElementById('busquedaCopyBtns');
+
+            resultado.style.display = 'block';
+
+            if (faltanDeLista.length === 0) {
+                resumen.textContent = `Tenes todas las ${items.length} estampas de la lista!`;
+                lista.innerHTML = '<div class="empty-message">No te falta ninguna de estas estampas</div>';
+                copyBtns.style.display = 'none';
+            } else {
+                resumen.textContent = `Te faltan ${faltanDeLista.length} de ${items.length} estampas:`;
+                lista.innerHTML = faltanDeLista.map(({ code }) =>
+                    `<span class="code-badge" style="background:#fee2e2; border-left:3px solid #ef4444;">${code}</span>`
+                ).join('');
+                copyBtns.style.display = 'flex';
+            }
+        }
+
+        function limpiarBusqueda() {
+            document.getElementById('busquedaInput').value = '';
+            document.getElementById('busquedaResultado').style.display = 'none';
+            ultimaBusquedaFaltantes = null;
+        }
+
+        function copiarResultadoBusqueda() {
+            if (!ultimaBusquedaFaltantes || ultimaBusquedaFaltantes.length === 0) return;
+            const codesSet = new Set(ultimaBusquedaFaltantes.map(i => i.code));
+            const texto = formatearEstilizado(codesSet, `FALTAN DE LISTA (${ultimaBusquedaFaltantes.length})`);
+            copiarODescargar(texto, 'Faltantes de lista', ultimaBusquedaFaltantes.length);
+        }
+
+        function descargarResultadoBusqueda() {
+            if (!ultimaBusquedaFaltantes || ultimaBusquedaFaltantes.length === 0) return;
+            const codesSet = new Set(ultimaBusquedaFaltantes.map(i => i.code));
+            const texto = formatearEstilizado(codesSet, `FALTAN DE LISTA (${ultimaBusquedaFaltantes.length})`);
+            descargarTxt(texto, 'faltantes_de_lista.txt');
+        }
+
+        let ultimaBusquedaRepetidosMatch = null;
+
+        // Calcula cuantas unidades de un code estan apartadas en total
+        function getUnidadesApartadas(code) {
+            let total = 0;
+            apartadas.forEach(codes => { if (codes.has(code)) total++; });
+            return total;
+        }
+
+        function buscarEnRepetidos() {
+            const text = document.getElementById('busquedaRepetidosInput').value;
+            if (!text.trim()) return;
+
+            const items = parsearBulkTexto(text);
+            const matches = [];
+
+            for (const { pais, num } of items) {
+                const code = `${pais}:${num.toString().padStart(2, '0')}`;
+                const total = repetidos.get(code) || 0;
+                const apartadas_ = getUnidadesApartadas(code);
+                const disponible = total - apartadas_;
+                if (disponible > 0) {
+                    matches.push({ code, count: disponible });
+                }
+            }
+
+            ultimaBusquedaRepetidosMatch = matches;
+            const resultado = document.getElementById('busquedaRepetidosResultado');
+            const resumen = document.getElementById('busquedaRepetidosResumen');
+            const lista = document.getElementById('busquedaRepetidosList');
+            const copyBtns = document.getElementById('busquedaRepetidosCopyBtns');
+
+            resultado.style.display = 'block';
+
+            if (matches.length === 0) {
+                resumen.textContent = `No tenes repetidas ninguna de las ${items.length} estampas de la lista.`;
+                lista.innerHTML = '<div class="empty-message">No hay coincidencias en tus repetidos</div>';
+                copyBtns.style.display = 'none';
+            } else {
+                resumen.textContent = `Podes intercambiar ${matches.length} de ${items.length} estampas:`;
+                lista.innerHTML = matches.map(({ code, count }) => {
+                    const badge = count > 1
+                        ? `<span class="count-badge" title="${count} copias">x${count}</span>`
+                        : '';
+                    return `<span class="code-badge repetido">${code}${badge}</span>`;
+                }).join('');
+                copyBtns.style.display = 'flex';
+            }
+        }
+
+        function limpiarBusquedaRepetidos() {
+            document.getElementById('busquedaRepetidosInput').value = '';
+            document.getElementById('busquedaRepetidosResultado').style.display = 'none';
+            ultimaBusquedaRepetidosMatch = null;
+        }
+
+        function copiarResultadoBusquedaRepetidos() {
+            if (!ultimaBusquedaRepetidosMatch || ultimaBusquedaRepetidosMatch.length === 0) return;
+            const codesSet = new Set(ultimaBusquedaRepetidosMatch.map(i => i.code));
+            const texto = formatearEstilizado(codesSet, `PUEDO DAR (${ultimaBusquedaRepetidosMatch.length})`);
+            copiarODescargar(texto, 'Repetidos que podes dar', ultimaBusquedaRepetidosMatch.length);
+        }
+
+        function descargarResultadoBusquedaRepetidos() {
+            if (!ultimaBusquedaRepetidosMatch || ultimaBusquedaRepetidosMatch.length === 0) return;
+            const codesSet = new Set(ultimaBusquedaRepetidosMatch.map(i => i.code));
+            const texto = formatearEstilizado(codesSet, `PUEDO DAR (${ultimaBusquedaRepetidosMatch.length})`);
+            descargarTxt(texto, 'puedo_dar.txt');
+        }
+
+        // ==================== APARTADAS ====================
+        let _accionMenuCtx = null; // { nombre, code }
+
+        function _normalizarNombre(n) {
+            return n.trim().charAt(0).toUpperCase() + n.trim().slice(1).toLowerCase();
+        }
+
+        function _agregarApartada(nombre, items) {
+            if (!nombre) { alert('Ingresa el nombre de la persona'); return 0; }
+            if (!apartadas.has(nombre)) apartadas.set(nombre, new Set());
+            const grupo = apartadas.get(nombre);
+            let agregados = 0;
+            for (const { pais, num } of items) {
+                if (!datosColeccion[pais]) continue;
+                const code = `${pais}:${num.toString().padStart(2, '0')}`;
+                if (!grupo.has(code)) { grupo.add(code); agregados++; }
+            }
+            return agregados;
+        }
+
+        function addApartada() {
+            const nombre = _normalizarNombre(document.getElementById('apartadaNombre').value);
+            const raw = document.getElementById('apartadaCodigos').value.trim().toUpperCase();
+            if (!raw) return;
+            const items = parsearBulkTexto(raw);
+            const n = _agregarApartada(nombre, items);
+            if (n > 0) {
+                saveData();
+                updateAllDisplays();
+                document.getElementById('apartadaCodigos').value = '';
+                alert(`${n} estampa(s) apartada(s) para ${nombre}`);
+            } else {
+                alert('No se reconocieron codigos validos o ya estaban apartadas.');
+            }
+        }
+
+        function addBulkApartada() {
+            const nombre = _normalizarNombre(document.getElementById('apartadaNombre').value);
+            const text = document.getElementById('apartadaBulk').value.toUpperCase();
+            if (!text.trim()) return;
+            const items = parsearBulkTexto(text);
+            const n = _agregarApartada(nombre, items);
+            if (n > 0) {
+                saveData();
+                updateAllDisplays();
+                document.getElementById('apartadaBulk').value = '';
+                alert(`${n} estampa(s) apartada(s) para ${nombre}`);
+            } else {
+                alert('No se reconocieron codigos validos o ya estaban apartadas.');
+            }
+        }
+
+        function eliminarGrupoApartada(nombre) {
+            if (!confirm(`Eliminar todo el grupo de ${nombre}?`)) return;
+            apartadas.delete(nombre);
+            saveData();
+            updateAllDisplays();
+        }
+
+        // Abre el mini menu flotante al tocar una estampa apartada
+        function abrirMenuApartada(event, nombre, code) {
+            event.stopPropagation();
+            _accionMenuCtx = { nombre, code };
+            const menu = document.getElementById('accionMenu');
+            document.getElementById('accionMenuTitulo').textContent = `${code}  -  ${nombre}`;
+            menu.style.display = 'block';
+
+            // Posicionar cerca del toque sin salirse de pantalla
+            const x = Math.min(event.clientX || event.touches?.[0]?.clientX || 100, window.innerWidth - 240);
+            const y = Math.min(event.clientY || event.touches?.[0]?.clientY || 100, window.innerHeight - 180);
+            menu.style.left = x + 'px';
+            menu.style.top  = (y + window.scrollY) + 'px';
+        }
+
+        function accionCancelar() {
+            document.getElementById('accionMenu').style.display = 'none';
+            _accionMenuCtx = null;
+        }
+
+        function accionMoverIntercambio() {
+            if (!_accionMenuCtx) return;
+            const { nombre, code } = _accionMenuCtx;
+            ofrezco.add(code);
+            // Quitar del grupo
+            apartadas.get(nombre)?.delete(code);
+            if (apartadas.get(nombre)?.size === 0) apartadas.delete(nombre);
+            saveData();
+            updateAllDisplays();
+            accionCancelar();
+            alert(`${code} movida a Intercambios (ofrezco)`);
+        }
+
+        function accionMarcarVendida() {
+            if (!_accionMenuCtx) return;
+            const { nombre, code } = _accionMenuCtx;
+            // Restar una unidad de repetidos
+            const count = repetidos.get(code) || 0;
+            if (count > 1) repetidos.set(code, count - 1);
+            else repetidos.delete(code);
+            // Quitar del grupo
+            apartadas.get(nombre)?.delete(code);
+            if (apartadas.get(nombre)?.size === 0) apartadas.delete(nombre);
+            saveData();
+            updateAllDisplays();
+            accionCancelar();
+            alert(`${code} marcada como vendida y quitada de repetidos`);
+        }
+
+        // Cerrar menu al tocar fuera
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('accionMenu');
+            if (menu && !menu.contains(e.target)) accionCancelar();
+        });
+
+        function updateApartadasDisplay() {
+            const container = document.getElementById('apartadasLista');
+            if (!container) return;
+            if (apartadas.size === 0) {
+                container.innerHTML = '<div class="empty-message">No hay estampas apartadas aun</div>';
+                return;
+            }
+            let html = '';
+            apartadas.forEach((codes, nombre) => {
+                const badges = Array.from(codes).sort().map(code =>
+                    `<span class="apartada-badge" onclick="abrirMenuApartada(event,'${nombre}','${code}')">${code}</span>`
+                ).join('');
+                html += `
+                    <div class="apartada-grupo">
+                        <div class="apartada-grupo-header">
+                            <div class="apartada-nombre">${nombre} <span>${codes.size}</span></div>
+                            <div class="apartada-grupo-btns">
+                                <button class="info" style="padding:5px 12px; font-size:12px;" onclick="moverGrupoAIntercambio('${nombre}')">Todo a intercambios</button>
+                                <button class="success" style="padding:5px 12px; font-size:12px;" onclick="venderGrupoApartada('${nombre}')">Vender todo</button>
+                                <button class="danger" style="padding:5px 12px; font-size:12px;" onclick="eliminarGrupoApartada('${nombre}')">Eliminar grupo</button>
+                            </div>
+                        </div>
+                        <div class="apartada-badges">${badges}</div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function moverGrupoAIntercambio(nombre) {
+            const grupo = apartadas.get(nombre);
+            if (!grupo) return;
+            grupo.forEach(code => ofrezco.add(code));
+            apartadas.delete(nombre);
+            saveData();
+            updateAllDisplays();
+            alert(`Todas las estampas de ${nombre} movidas a Intercambios`);
+        }
+
+        function venderGrupoApartada(nombre) {
+            const grupo = apartadas.get(nombre);
+            if (!grupo) return;
+            if (!confirm(`Marcar todas las estampas de ${nombre} como vendidas? Se restaran de repetidos.`)) return;
+            let vendidas = 0;
+            grupo.forEach(code => {
+                const count = repetidos.get(code) || 0;
+                if (count > 1) repetidos.set(code, count - 1);
+                else if (count === 1) repetidos.delete(code);
+                vendidas++;
+            });
+            apartadas.delete(nombre);
+            saveData();
+            updateAllDisplays();
+            alert(`${vendidas} estampa(s) vendidas y quitadas de repetidos`);
+        }
+
+        // ==================== PESTANAS ====================
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+        
+        document.getElementById('searchPais').addEventListener('input', () => updateColeccionVista());
+        
+        window.setSortStats = setSortStats;
+        window.updateTablaEstadisticas = updateTablaEstadisticas;
+        window.toggleStamp = toggleStamp;
+        window.addToColeccion = addToColeccion;
+        window.addBulkToColeccion = addBulkToColeccion;
+        window.copiarFaltantes = copiarFaltantes;
+        window.descargarFaltantes = descargarFaltantes;
+        window.copiarTengo = copiarTengo;
+        window.copiarRepetidos = copiarRepetidos;
+        window.descargarRepetidos = descargarRepetidos;
+        window.copiarOfrezco = copiarOfrezco;
+        window.copiarRecibo = copiarRecibo;
+        window.addToRepetidos = addToRepetidos;
+        window.addBulkToRepetidos = addBulkToRepetidos;
+        window.addToOfrezco = addToOfrezco;
+        window.addBulkToOfrezco = addBulkToOfrezco;
+        window.addToRecibo = addToRecibo;
+        window.addBulkToRecibo = addBulkToRecibo;
+        window.registrarIntercambio = registrarIntercambio;
+        window.limpiarIntercambios = limpiarIntercambios;
+        window.moverTodoAIntercambio = moverTodoAIntercambio;
+        window.moverFaltantesARecibo = moverFaltantesARecibo;
+        window.eliminarDeRepetidos = eliminarDeRepetidos;
+        window.eliminarDeOfrezco = eliminarDeOfrezco;
+        window.eliminarDeRecibo = eliminarDeRecibo;
+        window.exportarTodo = exportarTodo;
+        window.importarTodo = importarTodo;
+        window.resetearTodo = resetearTodo;
+        window.handleImportTotal = handleImportTotal;
+        window.buscarFaltantesEnLista = buscarFaltantesEnLista;
+        window.limpiarBusqueda = limpiarBusqueda;
+        window.copiarResultadoBusqueda = copiarResultadoBusqueda;
+        window.descargarResultadoBusqueda = descargarResultadoBusqueda;
+        window.buscarEnRepetidos = buscarEnRepetidos;
+        window.limpiarBusquedaRepetidos = limpiarBusquedaRepetidos;
+        window.copiarResultadoBusquedaRepetidos = copiarResultadoBusquedaRepetidos;
+        window.descargarResultadoBusquedaRepetidos = descargarResultadoBusquedaRepetidos;
+        window.addApartada = addApartada;
+        window.addBulkApartada = addBulkApartada;
+        window.eliminarGrupoApartada = eliminarGrupoApartada;
+        window.moverGrupoAIntercambio = moverGrupoAIntercambio;
+        window.venderGrupoApartada = venderGrupoApartada;
+        window.abrirMenuApartada = abrirMenuApartada;
+        window.accionMoverIntercambio = accionMoverIntercambio;
+        window.accionMarcarVendida = accionMarcarVendida;
+        window.accionCancelar = accionCancelar;
+        
+        loadData();
+    </script>
+</body>
+</html>
